@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CoeliaTrace — Passeport Numérique & Assistant IA Sans Gluten (Tunisie)</title>
+<meta name="description" content="Plateforme tunisienne de traçabilité alimentaire pour personnes cœliaques : passeport numérique daté, preuves vérifiées et assistant IA RAG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F7F6F4;
+  --bg-alt: #EFECE8;
+  --card: #FFFFFF;
+  --tx: #1C1411;
+  --mu: #68635E;
+  --hd: #1C1411;
+  --line: #E2DFDA;
+  --accent: #A85535;
+  --accent-hover: #8E4427;
+  --accent-soft: #F5EAE5;
+  --dark: #1C1411;
+  --dark-elevated: #281E1A;
+  --grey-light: #F2F2F3;
+  --grey-mid: #D4D4D8;
+  --grey-dark: #52525B;
+  --champagne: #EAE4DC;
+  --shadow-sm: 0 4px 20px rgba(28, 20, 17, 0.04);
+  --shadow-md: 0 12px 36px rgba(28, 20, 17, 0.08);
+  --shadow-lg: 0 24px 60px rgba(28, 20, 17, 0.16);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  box-sizing: border-box;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141110;
+    --bg-alt: #1C1816;
+    --card: #221D1B;
+    --tx: #F5F2EE;
+    --mu: #A39D96;
+    --hd: #F5F2EE;
+    --line: #332C29;
+    --accent: #C96A46;
+    --accent-hover: #DC7B56;
+    --accent-soft: #2E211C;
+    --grey-light: #272422;
+    --grey-mid: #3F3B38;
+  }
+}
+
+*, *::before, *::after { box-sizing: inherit; }
+html { scroll-behavior: smooth; scroll-padding-top: 78px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--tx);
+  font: 16px/1.65 "Plus Jakarta Sans", "Cairo", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+[dir="rtl"] body { font-family: "Cairo", "Plus Jakarta Sans", sans-serif; }
+
+h1, h2, h3, .serif {
+  font-family: "Cormorant Garamond", "Cairo", Georgia, serif;
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 { font-family: "Cairo", sans-serif; letter-spacing: 0; }
+
+a { color: inherit; transition: color 0.3s var(--ease); }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.w { max-width: 1180px; margin: auto; padding: 0 24px; }
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(28, 20, 17, 0.94);
+  backdrop-filter: blur(14px);
+  color: #F5F2EE;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+header .w { display: flex; align-items: center; gap: 18px; height: 72px; }
+.lg { font: 700 1.75rem "Cormorant Garamond", serif; text-decoration: none; display: flex; align-items: center; gap: 4px; }
+.lg b { color: #D48464; font-style: italic; font-weight: 600; }
+nav { display: flex; gap: 6px; margin-inline-start: auto; overflow-x: auto; }
+nav a {
+  padding: 8px 14px;
+  border-radius: 99px;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: #D6CFC7;
+  white-space: nowrap;
+  transition: all 0.25s;
+}
+nav a:hover { background: rgba(255, 255, 255, 0.1); color: #FFF; }
+.lang-btn {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.08);
+  color: #FAF8F5;
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.lang-btn:hover { background: var(--accent); border-color: var(--accent); }
+
+/* Boutons */
+.bt {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  background: var(--accent);
+  color: #FFFFFF;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  padding: 12px 24px;
+  cursor: pointer;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(168, 85, 53, 0.28);
+  transition: all 0.3s var(--ease);
+}
+.bt:hover { background: var(--accent-hover); transform: translateY(-2px); }
+.b2 { background: rgba(255, 255, 255, 0.07); color: #F5F2EE; border: 1px solid rgba(255, 255, 255, 0.25); box-shadow: none; }
+.b2:hover { background: rgba(255, 255, 255, 0.15); border-color: #F5F2EE; }
+
+/* Hero */
+.hero {
+  background: radial-gradient(110% 90% at 85% 15%, #382720 0%, #221814 48%, #140E0C 100%);
+  color: #F5F2EE;
+  padding: 58px 0 78px;
+  overflow: hidden;
+  position: relative;
+}
+.hero .w { display: grid; grid-template-columns: 1.05fr 1fr; gap: 44px; align-items: center; }
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: #D48464;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+.hero h1 { font-size: clamp(2.5rem, 5vw, 4.2rem); color: #FAF8F5; margin-bottom: 18px; }
+.hero p { color: #C7BEB5; max-width: 50ch; font-size: 1.02rem; }
+.ct { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0; }
+.demo-note { font-size: 0.83rem; color: #9C948C; display: flex; align-items: center; gap: 8px; margin: 0; }
+
+/* Table tournante */
+.wh { position: relative; width: min(100%, 470px); aspect-ratio: 1; margin: auto; touch-action: pan-y; cursor: grab; user-select: none; }
+.wh::before {
+  content: "";
+  position: absolute;
+  inset: 4%;
+  border-radius: 50%;
+  background: radial-gradient(circle, #FAF7F2 0%, #EAE3D9 65%, #D8CFC2 100%);
+  box-shadow: 0 0 0 12px rgba(255, 255, 255, 0.05), 0 30px 65px rgba(0, 0, 0, 0.5);
+}
+.tb { position: absolute; inset: 0; transform: rotate(var(--r)); transition: transform 0.9s var(--ease); }
+.ds {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 36%; aspect-ratio: 1;
+  margin: -18% 0 0 -18%;
+  padding: 0;
+  border: 4px solid #FFFFFF;
+  border-radius: 50%;
+  overflow: hidden;
+  cursor: pointer;
+  background: #FFF;
+  box-shadow: 0 14px 30px rgba(20, 14, 12, 0.35);
+  transform: rotate(var(--a)) translateY(-85%) rotate(calc(-1 * (var(--a) + var(--r))));
+  transition: transform 0.9s var(--ease), scale 0.4s var(--ease), border-color 0.3s;
+}
+.ds.on { scale: 1.15; border-color: var(--accent); box-shadow: 0 18px 40px rgba(168, 85, 53, 0.48); }
+.ds img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.sk {
+  position: absolute; right: 0; top: -2%; width: 24%; aspect-ratio: 1;
+  border-radius: 50%; background: var(--champagne); color: var(--dark);
+  display: grid; place-items: center; pointer-events: none;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+.sk .rt { position: absolute; inset: 4%; width: 92%; height: 92%; animation: rot 18s linear infinite; }
+.sk svg.lucide { width: 32%; height: 32%; color: var(--accent); }
+@keyframes rot { to { transform: rotate(360deg); } }
+
+.pn {
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 22px;
+  padding: 20px 22px;
+  margin-top: 16px;
+  display: grid;
+  gap: 8px;
+}
+.pn h2 { font-size: 1.8rem; color: #FAF8F5; }
+.pn .ln { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.cn { display: flex; justify-content: space-between; align-items: center; font-size: 0.82rem; color: #B5ACA3; }
+.dots { display: flex; gap: 5px; }
+.dots span { width: 18px; height: 3px; border-radius: 4px; background: rgba(255, 255, 255, 0.25); transition: 0.35s; }
+.dots .on { background: #D48464; width: 34px; }
+
+/* Marquee */
+.mq {
+  background: var(--champagne);
+  color: var(--dark);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 14px 0;
+}
+#mqt {
+  display: inline-flex;
+  gap: 36px;
+  align-items: center;
+  animation: mq 34s linear infinite;
+  font: 700 clamp(1.25rem, 2.5vw, 1.75rem)/1 "Cormorant Garamond", "Cairo", serif;
+  padding-right: 36px;
+}
+#mqt svg.lucide { width: 0.85em; height: 0.85em; color: var(--accent); }
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* Chips & Badges */
+.ch {
+  display: inline-flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 11px;
+  border-radius: 99px;
+  color: var(--c);
+  border: 1px solid var(--c);
+  background: var(--card);
+}
+.s-decl { --c: #71717A; }
+.s-just { --c: #B4691E; }
+.s-ver  { --c: #2E6F40; }
+.s-ren  { --c: #A85535; }
+.s-exp  { --c: #A63232; }
+.s-sus  { --c: #6D597A; }
+
+.bd { display: inline-block; font-size: 0.76rem; font-weight: 600; padding: 4px 12px; border-radius: 99px; }
+.bd.A { background: var(--accent); color: #FFF; }
+.bd.B { background: var(--grey-light); color: var(--dark); border: 1px solid var(--grey-mid); }
+
+/* Sections */
+section { padding: 80px 0; }
+h2 { font-size: clamp(2.1rem, 4vw, 3.1rem); color: var(--hd); margin-bottom: 12px; }
+.lead { color: var(--mu); max-width: 64ch; font-size: 1.02rem; }
+.sec-grey { background: var(--grey-light); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+
+/* Filtres & Cartes */
+.fl { display: flex; gap: 10px; flex-wrap: wrap; margin: 26px 0; align-items: center; }
+.fl button, .fl input {
+  border: 1px solid var(--line);
+  background: var(--card);
+  border-radius: 99px;
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.fl button[aria-pressed=true] { background: var(--dark); border-color: var(--dark); color: #FFF; }
+.fl input { cursor: text; min-width: 240px; background: var(--grey-light); margin-inline-start: auto; }
+
+.gr { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 24px; }
+.cd {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 24px;
+  display: grid;
+  gap: 12px;
+  align-content: start;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease);
+}
+.cd:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.cd h3 { font-size: 1.55rem; color: var(--hd); }
+.cd p { margin: 0; color: var(--mu); font-size: 0.93rem; }
+
+.cv { margin: -24px -24px 6px; height: 195px; overflow: hidden; border-radius: 21px 21px 0 0; position: relative; background: var(--grey-light); }
+.cv img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s var(--ease); }
+.cd:hover .cv img { transform: scale(1.05); }
+.cv .bd { position: absolute; left: 16px; top: 16px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); }
+
+.th { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; padding-top: 12px; border-top: 1px solid var(--grey-light); }
+.th button {
+  display: flex; gap: 8px; align-items: center;
+  border: 1px solid var(--line); background: var(--grey-light);
+  border-radius: 99px; padding: 4px 14px 4px 4px;
+  font-size: 0.84rem; font-weight: 500; cursor: pointer; transition: 0.2s;
+}
+.th button:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.th img, .ph { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; }
+.ph { display: grid; place-items: center; background: var(--accent); color: #FFF; font: 700 1rem serif; }
+
+.step-img { width: 100%; height: 135px; object-fit: cover; border-radius: 14px; margin-bottom: 4px; }
+.ic { width: 42px; height: 42px; border-radius: 12px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+
+/* Architecture IA (RAG + Multi-agents) */
+.arch-box {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 28px;
+  margin-top: 32px;
+  box-shadow: var(--shadow-sm);
+}
+.flow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin-top: 18px; }
+.flow-card {
+  background: var(--grey-light);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 18px;
+  position: relative;
+}
+.flow-card b { display: block; color: var(--accent); font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+.flow-card h4 { font-size: 1.25rem; margin: 0 0 6px; color: var(--hd); }
+
+/* Tableau Gouvernance des données (Étape 4) */
+.tbl-wrap { overflow-x: auto; margin-top: 24px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); }
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.9rem; }
+[dir="rtl"] table { text-align: right; }
+th, td { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+th { background: var(--dark); color: #FAF8F5; font-weight: 600; }
+tr:last-child td { border-bottom: none; }
+
+.lg2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; margin-top: 20px; }
+.lg2 div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+
+.wn {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--accent);
+  padding: 18px 22px;
+  border-radius: 14px;
+  font-size: 0.92rem;
+}
+
+/* Espace Pro */
+.pro { background: var(--dark); color: #F5F2EE; }
+.pro h2 { color: #FAF8F5; }
+.pro .lead { color: #B5ACA3; }
+.jn {
+  display: grid; grid-template-columns: 1fr 1.25fr;
+  border-radius: 24px; overflow: hidden;
+  background: var(--dark-elevated); border: 1px solid rgba(255, 255, 255, 0.08);
+  margin: 28px 0; box-shadow: var(--shadow-lg);
+}
+.jn img { width: 100%; height: 100%; object-fit: cover; min-height: 220px; }
+.jn div { padding: 32px; align-self: center; }
+.jn h3 { color: #FAF8F5; font-size: 2rem; margin-bottom: 8px; }
+.jn p { margin: 0; color: #C7BEB5; }
+
+.tabs { display: flex; gap: 10px; margin: 22px 0; }
+.tabs button {
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: transparent; color: #D6CFC7;
+  border-radius: 99px; padding: 9px 20px; font-weight: 500; cursor: pointer;
+}
+.tabs button[aria-pressed=true] { background: var(--champagne); border-color: var(--champagne); color: var(--dark); font-weight: 700; }
+
+.pp { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; }
+.pb { background: var(--card); color: var(--tx); border-radius: 22px; padding: 26px; box-shadow: var(--shadow-md); }
+form { display: grid; gap: 13px; }
+label { display: grid; gap: 5px; font-size: 0.86rem; font-weight: 600; color: var(--tx); }
+input, select, textarea { border: 1px solid var(--line); border-radius: 12px; padding: 10px 13px; background: var(--grey-light); width: 100%; }
+.r2 { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; }
+.al { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.al li {
+  padding: 12px 15px; border-radius: 14px; background: var(--grey-light);
+  border: 1px solid var(--line); display: flex; gap: 10px; flex-wrap: wrap;
+  align-items: center; justify-content: space-between;
+}
+.sm { padding: 6px 13px; font-size: 0.82rem; }
+.ok { color: #2E6F40; font-weight: 600; }
+
+/* Modale Passeport */
+#md {
+  position: fixed; inset: 0; z-index: 80;
+  background: rgba(20, 14, 12, 0.78); backdrop-filter: blur(8px);
+  display: none; overflow: auto; padding: 24px 16px;
+}
+#md.on { display: block; }
+.mc {
+  position: relative; background: var(--bg); max-width: 850px; margin: auto;
+  border-radius: 26px; padding: 30px; border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg); animation: op 0.35s var(--ease);
+}
+@keyframes op { from { transform: translateY(20px) scale(0.98); opacity: 0; } }
+.x {
+  position: absolute; right: 18px; top: 18px;
+  border: 1px solid var(--line); background: var(--card);
+  border-radius: 50%; width: 38px; height: 38px; cursor: pointer; display: grid; place-items: center;
+}
+.mh { display: flex; gap: 20px; align-items: center; margin-bottom: 20px; }
+.rg { width: 132px; height: 132px; flex: none; border-radius: 50%; padding: 6px; background: conic-gradient(var(--accent) calc(var(--p) * 1%), var(--grey-mid) 0); }
+.rg img, .rg .ph { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; border: 3px solid var(--card); font-size: 2.4rem; }
+.mt { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+.mt span { display: inline-flex; gap: 5px; align-items: center; background: var(--grey-light); border: 1px solid var(--line); border-radius: 99px; padding: 4px 11px; font-size: 0.82rem; }
+.mh h3 { font-size: 2.1rem; color: var(--hd); margin: 5px 0; }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+.g2 > div { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 16px; }
+.g2 h4, .mc h4 { margin: 0 0 8px; font: 700 1.18rem "Cormorant Garamond", "Cairo", serif; color: var(--hd); }
+.tg { display: inline-block; background: var(--grey-light); border: 1px solid var(--line); border-radius: 99px; padding: 3px 11px; margin: 3px 4px 3px 0; font-size: 0.83rem; }
+.tg.al2 { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.qr { display: grid; place-items: center; gap: 6px; text-align: center; font-size: 0.8rem; color: var(--mu); }
+.qr div { background: #FFF; padding: 9px; border-radius: 12px; border: 1px solid var(--line); }
+.pf { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.pf li { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-size: 0.9rem; padding-bottom: 6px; border-bottom: 1px dashed var(--line); }
+.pf li:last-child { border-bottom: 0; padding-bottom: 0; }
+.er { color: #A63232; font-weight: 600; }
+.wa { color: #B4691E; font-weight: 600; }
+.vv { color: #2E6F40; font-weight: 600; }
+
+/* CHATBOT AGENT FLOTTANT (CoeliaTrace Assistant RAG) */
+.chat-fab {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 75;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--dark);
+  color: #FAF8F5;
+  border: 1px solid rgba(212, 132, 100, 0.45);
+  border-radius: 99px;
+  padding: 13px 20px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  box-shadow: var(--shadow-lg);
+  transition: transform 0.3s var(--ease), background 0.3s;
+}
+.chat-fab:hover { transform: translateY(-3px); background: var(--accent); border-color: var(--accent); }
+.chat-fab .dot-live { width: 9px; height: 9px; border-radius: 50%; background: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25); }
+
+.chat-drawer {
+  position: fixed;
+  right: 24px;
+  bottom: 84px;
+  z-index: 76;
+  width: min(410px, calc(100vw - 32px));
+  max-height: 76vh;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow: var(--shadow-lg);
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+  animation: op 0.3s var(--ease);
+}
+.chat-drawer.open { display: flex; }
+
+.chat-head {
+  background: var(--dark);
+  color: #FAF8F5;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.chat-head h3 { font-size: 1.35rem; color: #FAF8F5; }
+.chat-sub { font-size: 0.76rem; color: #D48464; display: flex; align-items: center; gap: 5px; }
+
+.chat-ctx {
+  background: var(--grey-light);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+}
+.chat-ctx select { padding: 6px 10px; border-radius: 8px; background: var(--card); font-size: 0.82rem; }
+
+.chat-body {
+  padding: 14px;
+  overflow-y: auto;
+  display: grid;
+  gap: 12px;
+  max-height: 360px;
+  background: var(--bg);
+}
+.msg {
+  padding: 11px 14px;
+  border-radius: 16px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  max-width: 90%;
+}
+.msg.bot {
+  background: var(--card);
+  border: 1px solid var(--line);
+  justify-self: start;
+  border-bottom-left-radius: 4px;
+}
+.msg.usr {
+  background: var(--accent);
+  color: #FFF;
+  justify-self: end;
+  border-bottom-right-radius: 4px;
+}
+.pipeline-tag {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 6px;
+  font-size: 0.7rem;
+  color: var(--mu);
+}
+.pipeline-tag span {
+  background: var(--grey-light);
+  padding: 2px 7px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+}
+.chat-sug {
+  padding: 8px 12px;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+}
+.chat-sug button {
+  border: 1px solid var(--line);
+  background: var(--grey-light);
+  border-radius: 99px;
+  padding: 4px 11px;
+  font-size: 0.76rem;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.chat-sug button:hover { border-color: var(--accent); color: var(--accent); }
+
+.chat-foot {
+  padding: 10px 12px;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  display: flex;
+  gap: 8px;
+}
+.chat-foot input { padding: 9px 12px; font-size: 0.86rem; }
+
+footer { background: #140E0C; color: #A39D96; padding: 44px 0; font-size: 0.88rem; }
+footer b { color: #F5F2EE; font-family: "Cormorant Garamond", serif; font-size: 1.3rem; }
+svg.lucide { width: 1.12em; height: 1.12em; vertical-align: -0.18em; flex: none; }
+
+@media (max-width: 860px) {
+  .jn, .hero .w, .pp, .g2 { grid-template-columns: 1fr; }
+  .mh { flex-direction: column; align-items: flex-start; }
+  .fl input { margin-inline-start: 0; width: 100%; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="w">
+    <a class="lg" href="#accueil">Coelia<b>Trace</b></a>
+    <nav aria-label="Navigation">
+      <a href="#restaurants" data-i18n="nav_rest">Restaurants</a>
+      <a href="#fonctionnement" data-i18n="nav_how">Architecture & Preuves</a>
+      <a href="#gouvernance" data-i18n="nav_gov">Données & Cycle</a>
+      <a href="#espace-pro" data-i18n="nav_pro">Espace Pro</a>
+    </nav>
+    <button class="lang-btn" id="langBtn" onclick="toggleLang()">العربية</button>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <div class="hero" id="accueil">
+    <div class="w">
+      <div>
+        <span class="eyebrow"><i data-lucide="sparkles"></i> <span data-i18n="hero_eye">Traçabilité & Assistant IA · Tunisie</span></span>
+        <h1 data-i18n="hero_title">Savoir ce qu'il y a dans l'assiette, preuves et dates à l'appui.</h1>
+        <p data-i18n="hero_desc">Pour les personnes cœliaques en Tunisie : scannez le QR code d'un plat, consultez son passeport numérique daté et interrogez CoeliaTrace Assistant — une IA qui répond uniquement à partir des fiches vérifiées, sans jamais inventer.</p>
+        <div class="ct">
+          <button class="bt" onclick="openD(cur().id)"><i data-lucide="qr-code"></i><span data-i18n="btn_pass">Passeport du plat</span></button>
+          <button class="bt b2" onclick="toggleChat(true, cur().id)"><i data-lucide="bot"></i><span data-i18n="btn_ask">Tester l'Assistant IA</span></button>
+        </div>
+        <p class="demo-note"><i data-lucide="shield-alert"></i> <span data-i18n="hero_note">Règle d'or : si une information manque, l'assistant répond « Non disponible » — jamais « Sans danger ».</span></p>
+      </div>
+
+      <div>
+        <div class="wh" id="wh" tabindex="0" aria-label="Table tournante de plats">
+          <div class="tb" id="tb"></div>
+          <div class="sk" aria-hidden="true">
+            <svg class="rt" viewBox="0 0 120 120">
+              <defs><path id="cp" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs>
+              <text font-size="10.2" font-weight="700" fill="#1C1411" letter-spacing="1.2">
+                <textPath href="#cp">Preuves datées · IA sourcée · </textPath>
+              </text>
+            </svg>
+            <i data-lucide="badge-check"></i>
+          </div>
+        </div>
+        <div class="pn" id="pn" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MARQUEE -->
+  <div class="mq" aria-hidden="true"><div id="mqt"></div></div>
+
+  <!-- RESTAURANTS -->
+  <section id="restaurants">
+    <div class="w">
+      <span class="eyebrow">Pilote Tunis · 100% Sans Gluten & Options</span>
+      <h2>Deux types d'établissements, jamais confondus</h2>
+      <p class="lead">Un établissement 100 % sans gluten et un restaurant classique proposant des options (comme le scénario Pizza du Chef Mehdi) n'offrent pas le même niveau de maîtrise contre la contamination croisée.</p>
+      <div class="fl" role="group">
+        <button data-f="all" aria-pressed="true">Tous les restaurants</button>
+        <button data-f="A" aria-pressed="false">100 % sans gluten</button>
+        <button data-f="B" aria-pressed="false">Classique avec options</button>
+        <input id="q" type="search" placeholder="Rechercher un restaurant, une ville ou un plat...">
+      </div>
+      <div class="gr" id="rl"></div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE IA & FONCTIONNEMENT -->
+  <section id="fonctionnement" class="sec-grey">
+    <div class="w">
+      <span class="eyebrow">Approche IA : RAG + Multi-Agents</span>
+      <h2>Comment CoeliaTrace garantit la fiabilité</h2>
+      <p class="lead">La valeur ne vient pas de l'IA seule, mais de fiches sourcées, datées et contrôlées. Le modèle s'appuie sur une base de données (MySQL) et une recherche documentaire (RAG) pour répondre sans inventer.</p>
+
+      <div class="gr" style="margin-top:28px">
+        <div class="cd">
+          <img class="step-img" src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=700&q=80" alt="Agent terrain et restaurateur" loading="lazy">
+          <div class="ic"><i data-lucide="smartphone"></i></div>
+          <h3>1. Saisie terrain accompagnée</h3>
+          <p>Un agent terrain CoeliaTrace visite le restaurant et remplit avec le chef la fiche des 10 plats phares sur smartphone (ingrédients, fournisseurs, checklist cuisine).</p>
+        </div>
+        <div class="cd">
+          <img class="step-img" src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?auto=format&fit=crop&w=700&q=80" alt="Justificatifs datés" loading="lazy">
+          <div class="ic"><i data-lucide="file-check"></i></div>
+          <h3>2. Preuves datées déposées</h3>
+          <p>Photos des étiquettes d'ingrédients, factures fournisseurs et certificats. Chaque document possède une date d'émission et d'expiration.</p>
+        </div>
+        <div class="cd">
+          <img class="step-img" src="https://images.unsplash.com/photo-1579154204601-01588f351e67?auto=format&fit=crop&w=700&q=80" alt="Contrôle vérificateur" loading="lazy">
+          <div class="ic"><i data-lucide="shield-check"></i></div>
+          <h3>3. Contrôle par vérificateur</h3>
+          <p>Un partenaire envisagé (diététicien / professionnel habilité) examine la cohérence des justificatifs et valide ou demande une correction.</p>
+        </div>
+        <div class="cd">
+          <img class="step-img" src="https://images.unsplash.com/photo-1512428559087-560fa5ceab42?auto=format&fit=crop&w=700&q=80" alt="Scan QR Code à table" loading="lazy">
+          <div class="ic"><i data-lucide="bot"></i></div>
+          <h3>4. QR Code & Assistant RAG</h3>
+          <p>Le client scanne le QR code à table et pose sa question. Les réponses sont mémorisées en cache tant que la fiche ne change pas pour réduire le coût IA.</p>
+        </div>
+      </div>
+
+      <!-- Flux Multi-agents -->
+      <div class="arch-box">
+        <span class="eyebrow" style="margin-bottom:6px">Pipeline de réponse (Flux B)</span>
+        <h3>Architecture Multi-Agents de CoeliaTrace Assistant</h3>
+        <div class="flow-grid">
+          <div class="flow-card">
+            <b>Entrée</b>
+            <h4>QR Code + Question</h4>
+            <p style="font-size:0.88rem;margin:0">Identification unique du plat et de la requête client en français ou en arabe.</p>
+          </div>
+          <div class="flow-card">
+            <b>Agent 1 · Analyste</b>
+            <h4>Extraction Base + RAG</h4>
+            <p style="font-size:0.88rem;margin:0">Interroge MySQL et les pièces jointes datées du plat sans extrapolation.</p>
+          </div>
+          <div class="flow-card">
+            <b>Agent 2 · Rédacteur</b>
+            <h4>Synthèse claire</h4>
+            <p style="font-size:0.88rem;margin:0">Rédige une réponse compréhensible en quelques secondes à partir des faits extraits.</p>
+          </div>
+          <div class="flow-card">
+            <b>Agent 3 · Contrôleur</b>
+            <h4>Audit Statut & Date</h4>
+            <p style="font-size:0.88rem;margin:0">Vérifie la date et le statut, ajoute l'alerte contamination croisée si nécessaire, ou renvoie si erreur.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 style="margin-top:58px">Six statuts documentaires explicites</h2>
+      <div class="lg2" id="lgd"></div>
+    </div>
+  </section>
+
+  <!-- GOUVERNANCE DES DONNÉES (ÉTAPE 4) -->
+  <section id="gouvernance">
+    <div class="w">
+      <span class="eyebrow">Transparence & Actualisation</span>
+      <h2>Sources des données et cycle de mise à jour</h2>
+      <p class="lead">Les périodes de 3 et 6 mois sont des règles internes de gestion du projet afin de garantir que les fiches restent fiables dans le temps.</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Donnée</th>
+              <th>Source (Preuve)</th>
+              <th>Qui saisit</th>
+              <th>Fréquence de mise à jour</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Ingrédients & allergènes</b></td>
+              <td>Recette + photo des étiquettes</td>
+              <td>Restaurateur, aidé de l'agent terrain</td>
+              <td>À chaque changement</td>
+            </tr>
+            <tr>
+              <td><b>Fournisseurs</b></td>
+              <td>Factures, bons de livraison</td>
+              <td>Restaurateur / agent terrain</td>
+              <td>À chaque changement + tous les 3 mois</td>
+            </tr>
+            <tr>
+              <td><b>Pratiques de cuisine</b> (four, friteuse, ustensiles)</td>
+              <td>Checklist + photos de l'espace</td>
+              <td>Restaurateur + agent terrain</td>
+              <td>Tous les 3 mois</td>
+            </tr>
+            <tr>
+              <td><b>Statut « Vérifié »</b></td>
+              <td>Contrôle des justificatifs</td>
+              <td>Vérificateur (diététicien, partenaire envisagé)</td>
+              <td>Tous les 6 mois</td>
+            </tr>
+            <tr>
+              <td><b>Signalements clients</b></td>
+              <td>Constat sur place du consommateur</td>
+              <td>Consommateur via le passeport</td>
+              <td>En continu (bascule auto en « À renouveler »)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="wn" style="margin-top:24px">
+        <b>Enjeu éthique et limites :</b> CoeliaTrace aide le consommateur à décider en toute transparence, mais <b>ne remplace jamais un avis médical</b>. Si un restaurant classique partage un four ou une friteuse, l'assistant affiche systématiquement un avertissement de risque de contamination croisée.
+      </div>
+    </div>
+  </section>
+
+  <!-- ESPACE PRO -->
+  <section class="pro" id="espace-pro">
+    <div class="w">
+      <span class="eyebrow">Portail Restaurateur & Vérificateur</span>
+      <h2>Espace professionnel (simulation interactive)</h2>
+      <p class="lead">Testez l'ajout d'une fiche assisté par l'agent IA (détection des champs manquants), l'envoi de rappels WhatsApp avant échéance et le contrôle par le vérificateur.</p>
+
+      <div class="jn">
+        <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=900&q=80" alt="Service restaurant partenaire" loading="lazy">
+        <div>
+          <h3>Programme Pilote à Tunis (5 à 10 restaurants)</h3>
+          <p>Démarrez gratuitement avec vos 10 plats phares. Un agent terrain CoeliaTrace vous accompagne pour photographier vos étiquettes et obtenir le badge « Fiche à jour ».</p>
+        </div>
+      </div>
+
+      <div class="tabs" role="group">
+        <button data-t="r" aria-pressed="true">1. Espace Restaurateur + Agent Terrain</button>
+        <button data-t="v" aria-pressed="false">2. Espace Vérificateur (Partenaire)</button>
+      </div>
+
+      <div id="tr" class="pp">
+        <div class="pb">
+          <h3 style="color:var(--hd);margin-bottom:14px">Créer une fiche plat & vérifier les manques</h3>
+          <form id="fm">
+            <div class="r2">
+              <label>Nom du plat<input name="n" required maxlength="60" placeholder="Ex. Brik sans gluten au thon"></label>
+              <label>Catégorie d'établissement
+                <select name="cat">
+                  <option value="B">Classique avec options</option>
+                  <option value="A">100 % sans gluten</option>
+                </select>
+              </label>
+            </div>
+            <label>Ingrédients (séparés par des virgules)<input name="ing" required placeholder="Feuille de brick riz, thon, œuf, câpres..."></label>
+            <div class="r2">
+              <label>Allergènes majeurs<input name="al" placeholder="Ex. Poisson, Œufs"></label>
+              <label>Fournisseur principal<input name="fo" placeholder="Ex. Atelier Riz Tunis"></label>
+            </div>
+            <label>Pratiques de cuisine (four, friteuse, plan de travail)<textarea name="pr" rows="2" placeholder="Ex. Poêle dédiée, huile neuve séparée"></textarea></label>
+            <div class="r2">
+              <label>Preuve jointe
+                <select name="pt">
+                  <option value="">Aucune preuve (statut Déclaré)</option>
+                  <option>Étiquette d'ingrédient</option>
+                  <option>Facture fournisseur</option>
+                  <option>Certificat sans gluten</option>
+                  <option>Checklist & photo cuisine</option>
+                </select>
+              </label>
+              <label>Fichier photo/PDF<input name="fi" type="file"></label>
+            </div>
+            <div class="r2">
+              <label>Date d'émission<input name="em" type="date"></label>
+              <label>Date d'expiration (cycle 3 mois)<input name="ex" type="date"></label>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+              <button type="button" class="bt b2" style="color:var(--dark);border-color:var(--line)" onclick="auditDraft()"><i data-lucide="sparkles"></i>Vérifier les manques (IA)</button>
+              <button type="submit" class="bt">Publier la fiche & QR Code</button>
+            </div>
+            <div id="fo" role="status"></div>
+          </form>
+        </div>
+
+        <div class="pb">
+          <h3 style="color:var(--hd);margin-bottom:14px">Alertes & Rappels WhatsApp / SMS</h3>
+          <p style="font-size:0.85rem;color:var(--mu);margin-top:0">En cas d'échéance proche ou de signalement client, le système alerte le restaurateur par WhatsApp.</p>
+          <ul class="al" id="al"></ul>
+          <div id="waToast" style="margin-top:12px;font-size:0.84rem"></div>
+        </div>
+      </div>
+
+      <div id="tv" class="pb" style="display:none">
+        <h3 style="color:var(--hd);margin-bottom:14px">File de contrôle du Vérificateur</h3>
+        <p style="font-size:0.88rem;color:var(--mu);margin-top:0">Examinez les justificatifs datés. Valider attribue le statut « Vérifié » (valable 6 mois). Suspendre retire le badge en cas de doute.</p>
+        <ul class="al" id="vl"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="w">
+    <b>CoeliaTrace</b> — Projet de Marketing Digital (ESSECT, Tunis) · Prototype avec données fictives de démonstration.<br>
+    <span style="display:inline-block;margin-top:6px">CoeliaTrace facilite la transparence documentaire et la prise de décision ; elle ne constitue pas un avis médical.</span>
+  </div>
+</footer>
+
+<!-- MODALE PASSEPORT -->
+<div id="md" aria-hidden="true"></div>
+
+<!-- CHATBOT AGENT FLOTTANT -->
+<button class="chat-fab" onclick="toggleChat()" aria-label="Ouvrir CoeliaTrace Assistant">
+  <span class="dot-live"></span>
+  <i data-lucide="bot"></i>
+  <span>CoeliaTrace Assistant</span>
+</button>
+
+<div class="chat-drawer" id="chatDrawer" role="dialog" aria-label="Assistant IA CoeliaTrace">
+  <div class="chat-head">
+    <div>
+      <h3>CoeliaTrace Assistant</h3>
+      <div class="chat-sub"><i data-lucide="shield-check"></i> RAG Sourcé · Zéro invention</div>
+    </div>
+    <button class="x" style="position:static;width:32px;height:32px;background:rgba(255,255,255,0.1);color:#FFF;border:none" onclick="toggleChat(false)">✕</button>
+  </div>
+  <div class="chat-ctx">
+    <i data-lucide="utensils"></i>
+    <span>Plat analysé :</span>
+    <select id="chatDishSel" onchange="switchChatDish(this.value)"></select>
+  </div>
+  <div class="chat-body" id="chatBody"></div>
+  <div class="chat-sug" id="chatSug">
+    <button onclick="quickAsk('Même four que les plats avec gluten ?')">Même four ?</button>
+    <button onclick="quickAsk('Quelles sont les preuves et dates ?')">Preuves & dates ?</button>
+    <button onclick="quickAsk('Est-ce sans danger pour un cœliaque ?')">Sans danger ?</button>
+    <button onclick="quickAsk('Quels sont les allergènes et ingrédients ?')">Ingrédients ?</button>
+  </div>
+  <form class="chat-foot" onsubmit="sendChat(event)">
+    <input id="chatInput" placeholder="Posez votre question sur ce plat..." autocomplete="off" required>
+    <button class="bt sm" type="submit"><i data-lucide="send"></i></button>
+  </form>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.469.0/dist/umd/lucide.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const $ = s => document.querySelector(s), T = Date.now(), DAY = 864e5;
+const off = n => new Date(T + n * DAY).toISOString().slice(0, 10), days = s => Math.ceil((new Date(s) - T) / DAY);
+const fmt = s => new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' });
+const e = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+const ST = {
+  decl: ['Déclaré', 'circle-dashed', 'Saisi par le restaurant, sans preuve jointe.'],
+  just: ['Justifié', 'file-check', 'Accompagné d\'un document daté (étiquette, facture).'],
+  ver:  ['Vérifié', 'badge-check', 'Examiné et validé par un vérificateur (cycle 6 mois).'],
+  ren:  ['À renouveler', 'refresh-cw', 'Mise à jour requise (échéance proche ou signalement client).'],
+  exp:  ['Expiré', 'circle-x', 'Un justificatif a dépassé sa date d\'expiration.'],
+  sus:  ['Suspendu', 'circle-pause', 'Statut « vérifié » suspendu en attendant un contrôle.']
+};
+const chip = s => `<span class="ch s-${s}"><i data-lucide="${ST[s][1]}"></i> ${ST[s][0]}</span>`;
+
+let S = { x: [], rv: {}, fl: {}, vr: {}, sp: {}, rn: {}, c0: 'B' };
+try { Object.assign(S, JSON.parse(localStorage.getItem('ct2') || '{}')); } catch (_) {}
+const save = () => { try { localStorage.setItem('ct2', JSON.stringify(S)); } catch (_) {} };
+
+/* Restaurants (dont le scénario du Chef Mehdi de l'Étape 6) */
+const R0 = [
+  {
+    id: 'r1',
+    img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=80',
+    n: 'Atelier Sans Gluten (Tunis)',
+    c: 'A',
+    v: 'Tunis, Lac 2',
+    t: 'Établissement 100 % sans gluten : atelier, four et ustensiles exclusifs.'
+  },
+  {
+    id: 'r2',
+    img: 'https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=900&q=80',
+    n: 'Trattoria Chef Mehdi (Scénario Étape 6)',
+    c: 'B',
+    v: 'La Marsa',
+    t: 'Restaurant classique avec options sans gluten et protocole affiché.'
+  }
+];
+
+/* Plats de démonstration */
+const D0 = [
+  {
+    id: 'd1', r: 'r1',
+    img: 'https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80',
+    n: 'Couscous de maïs aux légumes',
+    ing: ['Semoule de maïs certifiée', 'Pois chiches', 'Courgettes', 'Carottes', 'Huile d\'olive vierge', 'Épices pures'],
+    al: [], fo: 'Minoterie du Sud',
+    pr: 'Atelier 100 % sans gluten ; couscoussier et ustensiles dédiés.',
+    sharedOven: false,
+    vd: off(-18),
+    pf: [
+      { t: 'Certificat sans gluten du fournisseur', f: 'certificat-mais.pdf', em: off(-120), ex: off(245) },
+      { t: 'Facture fournisseur', f: 'facture-0312.pdf', em: off(-20) }
+    ]
+  },
+  {
+    id: 'd2', r: 'r2',
+    img: 'https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=800&q=80',
+    n: 'Pizza Margherita sans gluten (Chef Mehdi)',
+    ing: ['Farine sans gluten certifiée', 'Sauce tomate maison', 'Mozzarella fraîche', 'Basilic', 'Huile d\'olive'],
+    al: ['Lait'], fo: 'Minoterie Sans Gluten TN',
+    pr: 'Farine sans gluten avec étiquette photographiée (justifié), mais cuisson dans le four commun avec les pizzas classiques (déclaré).',
+    sharedOven: true,
+    vd: null,
+    pf: [
+      { t: 'Étiquette de farine photographiée', f: 'photo-etiquette-farine.jpg', em: off(-15), ex: off(75) }
+    ]
+  },
+  {
+    id: 'd3', r: 'r1',
+    img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80',
+    n: 'Pain campagne sarrasin & lin',
+    ing: ['Farine de sarrasin', 'Farine de riz complet', 'Graines de lin doré', 'Levain sans gluten'],
+    al: [], fo: 'Moulin Bio Nord',
+    pr: 'Pétrissage et four exclusifs sans gluten.',
+    sharedOven: false,
+    vd: off(-40),
+    pf: [
+      { t: 'Étiquette d\'ingrédient', f: 'etiquette-sarrasin.jpg', em: off(-80), ex: off(14) }
+    ]
+  },
+  {
+    id: 'd4', r: 'r2',
+    img: 'https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80',
+    n: 'Fondant chocolat noir & amande',
+    ing: ['Chocolat noir 70 %', 'Poudre d\'amande', 'Œufs frais', 'Beurre doux'],
+    al: ['Fruits à coque', 'Œufs', 'Lait'], fo: 'Chocolaterie Artisanale',
+    pr: 'Préparé le matin avant ouverture ; moules dédiés.',
+    sharedOven: false,
+    vd: off(-60),
+    pf: [
+      { t: 'Étiquette chocolat', f: 'etiquette-chocolat.jpg', em: off(-190), ex: off(-10) }
+    ]
+  },
+  {
+    id: 'd5', r: 'r2',
+    img: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=800&q=80',
+    n: 'Daurade grillée, fenouil & citron',
+    ing: ['Daurade fraîche', 'Fenouil', 'Citron', 'Huile d\'olive'],
+    al: ['Poisson'], fo: '',
+    pr: '',
+    sharedOven: false,
+    pf: []
+  }
+];
+
+const allR = () => [
+  ...R0,
+  ...(S.x.length ? [{
+    id: 'rx',
+    img: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80',
+    n: 'Votre restaurant (session démo)',
+    c: S.c0, v: 'Tunis',
+    t: 'Fiches créées avec l\'assistant restaurateur.'
+  }] : [])
+];
+const allD = () => [...D0, ...S.x];
+const rest = id => allR().find(r => r.id === id) || allR()[0];
+
+function status(d) {
+  if (S.sp[d.id]) return 'sus';
+  if (S.rn[d.id]) return 'ren';
+  const pf = d.pf || [];
+  if (!pf.length) return 'decl';
+  if (pf.some(p => p.ex && days(p.ex) < 0)) return 'exp';
+  const vd = S.vr[d.id] || d.vd;
+  if (pf.some(p => p.ex && days(p.ex) <= 30) || (vd && -days(vd) > 180)) return 'ren';
+  return vd ? 'ver' : 'just';
+}
+
+const score = d => {
+  let s = 15;
+  if ((d.ing || []).length) s += 20;
+  if (d.fo) s += 15;
+  if (d.pr) s += 15;
+  if ((d.pf || []).length) s += 20;
+  if (status(d) === 'ver') s += 15;
+  return s;
+};
+
+const icons = () => window.lucide && lucide.createIcons();
+
+/* Table tournante */
+let idx = 0, rot = 0, timer;
+const cur = () => D0[idx];
+
+function buildWheel() {
+  const n = D0.length;
+  $('#tb').innerHTML = D0.map((d, i) => `
+    <button class="ds${i === 0 ? ' on' : ''}" style="--a:${i * 360 / n}deg" aria-label="${e(d.n)}" onclick="pick(${i})">
+      <img src="${d.img}" alt="">
+    </button>
+  `).join('');
+  updateWheel();
+}
+
+function updateWheel() {
+  const n = D0.length, d = cur(), r = rest(d.r), st = status(d);
+  $('#wh').style.setProperty('--r', rot + 'deg');
+  document.querySelectorAll('.ds').forEach((b, i) => b.classList.toggle('on', i === idx));
+  $('#pn').innerHTML = `
+    <div class="cn">
+      <span>Plat ${idx + 1} / ${n}</span>
+      <span class="dots">${D0.map((_, i) => `<span class="${i === idx ? 'on' : ''}"></span>`).join('')}</span>
+    </div>
+    <div class="ln">
+      <h2>${e(d.n)}</h2>
+      ${chip(st)}
+      <span class="bd ${r.c}">${r.c === 'A' ? '100 % sans gluten' : 'Classique avec options'}</span>
+    </div>
+    <p style="margin:0;color:#D6CFC7;font-size:0.92rem">${e(r.n)} · ${e(r.v)}${(S.vr[d.id] || d.vd) ? ' · vérifié le ' + fmt(S.vr[d.id] || d.vd) : ''}</p>
+  `;
+  icons();
+}
+
+function pick(i) {
+  const n = D0.length, diff = ((i - idx) % n + n) % n;
+  const step = diff > n / 2 ? diff - n : diff;
+  idx = i;
+  rot -= step * 360 / n;
+  updateWheel();
+  clearInterval(timer);
+}
+if (!matchMedia('(prefers-reduced-motion:reduce)').matches) {
+  timer = setInterval(() => { idx = (idx + 1) % D0.length; rot -= 360 / D0.length; updateWheel(); }, 4500);
+}
+
+/* Marquee */
+const MQ = [
+  ['badge-check', 'Preuves datées'],
+  ['bot', 'IA RAG sans invention'],
+  ['qr-code', 'Passeport QR Code'],
+  ['shield-alert', 'Zéro « sans danger »']
+];
+$('#mqt').innerHTML = [...MQ, ...MQ, ...MQ, ...MQ].map(([ic, tx]) => `<span><i data-lucide="${ic}"></i> ${tx}</span>`).join('');
+
+/* Restaurants */
+let flt = 'all';
+function renderR() {
+  const q = $('#q').value.trim().toLowerCase();
+  const list = allR().filter(r => (flt === 'all' || r.c === flt) && (!q || (r.n + r.v + allD().filter(d => d.r === r.id).map(d => d.n).join(' ')).toLowerCase().includes(q)));
+  $('#rl').innerHTML = list.length ? list.map(r => {
+    const ds = allD().filter(d => d.r === r.id);
+    return `
+      <article class="cd">
+        <div class="cv">
+          <img src="${r.img}" alt="${e(r.n)}" loading="lazy">
+          <span class="bd ${r.c}">${r.c === 'A' ? '100 % sans gluten' : 'Classique avec options'}</span>
+        </div>
+        <h3>${e(r.n)}</h3>
+        <p style="font-size:0.85rem;font-weight:600;color:var(--accent)"><i data-lucide="map-pin"></i> ${e(r.v)}</p>
+        <p>${e(r.t)}</p>
+        <div class="th">
+          ${ds.map(d => `
+            <button onclick="openD('${d.id}')">
+              ${d.img ? `<img src="${d.img}" alt="">` : `<span class="ph">${e(d.n[0])}</span>`}
+              <span>${e(d.n)}</span>
+            </button>
+          `).join('')}
+        </div>
+      </article>
+    `;
+  }).join('') : '<p class="lead">Aucun restaurant trouvé.</p>';
+  icons();
+}
+document.querySelectorAll('.fl button').forEach(b => b.onclick = () => {
+  flt = b.dataset.f;
+  document.querySelectorAll('.fl button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderR();
+});
+$('#q').oninput = renderR;
+
+/* Légende des 6 statuts */
+$('#lgd').innerHTML = Object.entries(ST).map(([k, v]) => `<div>${chip(k)}<p style="margin:8px 0 0;color:var(--mu);font-size:0.88rem">${v[2]}</p></div>`).join('');
+
+/* Modale Passeport */
+function openD(id) {
+  const d = allD().find(x => x.id === id);
+  if (!d) return;
+  const r = rest(d.r), st = status(d), sc = score(d), vd = S.vr[d.id] || d.vd, rvs = S.rv[d.id] || [], fls = S.fl[d.id] || [];
+  const md = $('#md');
+  md.innerHTML = `
+    <div class="mc" role="dialog" aria-modal="true">
+      <button class="x" aria-label="Fermer" onclick="closeD()">✕</button>
+      <div class="mh">
+        <div class="rg" style="--p:${sc}">
+          ${d.img ? `<img src="${d.img}" alt="${e(d.n)}">` : `<div class="ph">${e(d.n[0])}</div>`}
+        </div>
+        <div>
+          <span class="bd ${r.c}">${r.c === 'A' ? '100 % sans gluten' : 'Classique avec options'}</span>
+          <h3>${e(d.n)}</h3>
+          <p style="margin:0 0 8px;color:var(--mu)">${e(r.n)} · ${e(r.v)}</p>
+          ${chip(st)}
+          <div class="mt">
+            <span><i data-lucide="gauge"></i> Complétude : <b>${sc}%</b></span>
+            <span><i data-lucide="calendar-check"></i> ${vd ? 'Vérifié le ' + fmt(vd) : 'Non vérifié'}</span>
+            <span><i data-lucide="file-text"></i> ${(d.pf || []).length} preuve(s)</span>
+          </div>
+        </div>
+      </div>
+
+      ${r.c === 'B' ? `<div class="wn" style="margin-bottom:16px"><b>Avertissement contamination croisée :</b> Établissement classique avec options sans gluten. Vérifiez les pratiques de cuisson ci-dessous et confirmez auprès du personnel.</div>` : ''}
+
+      <div class="g2">
+        <div>
+          <h4>Ingrédients déclarés</h4>
+          ${(d.ing || []).map(i => `<span class="tg">${e(i)}</span>`).join('')}
+          <h4 style="margin-top:12px">Allergènes majeurs</h4>
+          ${(d.al || []).length ? d.al.map(a => `<span class="tg al2">${e(a)}</span>`).join('') : '<span class="tg">Aucun autre allergène déclaré</span>'}
+        </div>
+        <div>
+          <h4>Fournisseur & Pratiques de cuisine</h4>
+          <p style="margin:0 0 8px;font-size:0.9rem"><b>Fournisseur :</b> ${e(d.fo || 'Non disponible')}</p>
+          <p style="margin:0;color:var(--mu);font-size:0.9rem">${e(d.pr || 'Non disponible — aucune pratique renseignée.')}</p>
+        </div>
+        <div>
+          <h4>Justificatifs datés</h4>
+          <ul class="pf">
+            ${(d.pf || []).length ? d.pf.map(p => {
+              const dl = p.ex ? days(p.ex) : null;
+              const cl = dl === null ? '' : dl < 0 ? 'er' : dl <= 30 ? 'wa' : 'vv';
+              return `<li><span><b>${e(p.t)}</b><br><small style="color:var(--mu)">${e(p.f)} · émis le ${fmt(p.em)}</small></span><span class="${cl}">${p.ex ? (dl < 0 ? 'Expiré le ' : 'Valide jusqu\'au ') + fmt(p.ex) : 'Sans expiration'}</span></li>`;
+            }).join('') : '<li style="color:var(--mu)">Aucun justificatif déposé (statut Déclaré).</li>'}
+          </ul>
+        </div>
+        <div class="qr">
+          <div id="qrb"></div>
+          <span>QR Code : <b>${d.id.toUpperCase()}</b></span>
+          <button class="bt sm" onclick="closeD();toggleChat(true,'${d.id}')"><i data-lucide="bot"></i>Interroger l'IA sur ce plat</button>
+        </div>
+      </div>
+
+      <div class="g2" style="margin-top:15px">
+        <div>
+          <h4>Avis consommateurs</h4>
+          <form onsubmit="addRv(event,'${d.id}')">
+            <input name="m" required maxlength="140" placeholder="Partagez votre retour sur ce plat...">
+            <button class="bt sm" style="justify-self:start">Publier</button>
+          </form>
+          <ul class="pf" style="margin-top:8px">
+            ${rvs.map(x => `<li><span>${e(x.m)}</span><small style="color:var(--mu)">${x.d}</small></li>`).join('') || '<li style="color:var(--mu)">Aucun avis.</li>'}
+          </ul>
+        </div>
+        <div>
+          <h4>Signaler une anomalie (Étape 6)</h4>
+          <form onsubmit="addFl(event,'${d.id}')">
+            <input name="m" required maxlength="140" placeholder="Ex. Changement de farine, doute sur le four...">
+            <button class="bt sm" style="justify-self:start;background:var(--dark)">Signaler → Fiche « À renouveler »</button>
+          </form>
+          <ul class="pf" style="margin-top:8px">
+            ${fls.map(x => `<li class="wa"><span>${e(x.m)}</span><small>${x.d}</small></li>`).join('') || '<li style="color:var(--mu)">Aucun signalement.</li>'}
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+  md.classList.add('on');
+  md.setAttribute('aria-hidden', 'false');
+  if (window.QRCode) new QRCode($('#qrb'), { text: location.href.split('#')[0] + '#plat-' + d.id, width: 96, height: 96 });
+  icons();
+}
+function closeD() { $('#md').classList.remove('on'); $('#md').setAttribute('aria-hidden', 'true'); }
+$('#md').onclick = ev => { if (ev.target.id === 'md') closeD(); };
+
+function addRv(ev, id) {
+  ev.preventDefault();
+  (S.rv[id] = S.rv[id] || []).unshift({ m: ev.target.m.value, d: fmt(off(0)) });
+  save(); openD(id);
+}
+function addFl(ev, id) {
+  ev.preventDefault();
+  (S.fl[id] = S.fl[id] || []).unshift({ m: ev.target.m.value, d: fmt(off(0)) });
+  S.rn[id] = true; // Bascule automatique en "À renouveler" (Étape 4 & 6)
+  save(); renderAll(); openD(id);
+}
+
+/* ============================================================
+   COELIATRACE ASSISTANT (RAG + 3 AGENTS + CACHE ÉTAPE 7)
+   ============================================================ */
+let chatDishId = 'd2'; // Par défaut sur le scénario Pizza Chef Mehdi
+const answerCache = {}; // Mémorisation tant que la fiche ne change pas (Étape 7)
+
+function populateChatSelect() {
+  const sel = $('#chatDishSel');
+  if (!sel) return;
+  sel.innerHTML = allD().map(d => `<option value="${d.id}" ${d.id === chatDishId ? 'selected' : ''}>${e(d.n)}</option>`).join('');
+}
+
+function toggleChat(forceOpen, dishId) {
+  const dr = $('#chatDrawer');
+  const open = typeof forceOpen === 'boolean' ? forceOpen : !dr.classList.contains('open');
+  if (dishId) chatDishId = dishId;
+  populateChatSelect();
+  dr.classList.toggle('open', open);
+  if (open && !$('#chatBody').innerHTML) {
+    appendBotMsg(
+      `Bonjour ! Je suis <b>CoeliaTrace Assistant</b>. Sélectionnez un plat ci-dessus et posez votre question.<br><small style="color:var(--mu)">Je réponds uniquement d'après la fiche sourcée et datée du plat.</small>`,
+      ['Analyste prêt', 'Contrôleur actif']
+    );
+  }
+  icons();
+}
+
+function switchChatDish(id) {
+  chatDishId = id;
+  const d = allD().find(x => x.id === id);
+  appendBotMsg(`Fiche chargée : <b>${e(d.n)}</b> (${ST[status(d)][0]}). Que souhaitez-vous vérifier ?`, ['Fiche chargée', 'Statut: ' + ST[status(d)][0]]);
+}
+
+function appendUserMsg(txt) {
+  const b = $('#chatBody');
+  b.innerHTML += `<div class="msg usr">${e(txt)}</div>`;
+  b.scrollTop = b.scrollHeight;
+}
+
+function appendBotMsg(html, tags) {
+  const b = $('#chatBody');
+  const tg = tags ? `<div class="pipeline-tag">${tags.map(t => `<span>${e(t)}</span>`).join('')}</div>` : '';
+  b.innerHTML += `<div class="msg bot">${tg}${html}</div>`;
+  b.scrollTop = b.scrollHeight;
+}
+
+function quickAsk(q) {
+  $('#chatInput').value = q;
+  sendChat({ preventDefault: () => {} });
+}
+
+function sendChat(ev) {
+  ev.preventDefault();
+  const inp = $('#chatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  appendUserMsg(q);
+
+  const d = allD().find(x => x.id === chatDishId) || allD()[0];
+  const r = rest(d.r);
+  const st = status(d);
+  const stLabel = ST[st][0];
+  const vd = S.vr[d.id] || d.vd;
+  const cacheKey = `${d.id}|${st}|${vd || 'none'}|${q.toLowerCase()}`;
+
+  // Optimisation coût IA (Étape 7) : réponse mémorisée si la fiche n'a pas changé
+  if (answerCache[cacheKey]) {
+    appendBotMsg(answerCache[cacheKey], ['⚡ Cache (0 appel modèle)', `Statut : ${stLabel}`]);
+    return;
+  }
+
+  // Simulation des 3 agents : Analyste -> Rédacteur -> Contrôleur
+  const ql = q.toLowerCase();
+  let coreAnswer = '';
+
+  if (/danger|sûr|sur|garanti|risque|100%/.test(ql)) {
+    coreAnswer = `Je ne peux jamais garantir qu'un plat est « sans danger ». Voici les faits enregistrés pour <b>${e(d.n)}</b> : statut <b>${stLabel}</b>${vd ? ` (vérifié le ${fmt(vd)})` : ' (non vérifié récemment)'}. ${d.sharedOven ? '<b>Attention :</b> four commun déclaré, risque de contamination croisée.' : ''}`;
+  } else if (/four|friteuse|trace|contam|cuisine|prép|prep/.test(ql)) {
+    if (d.sharedOven) {
+      coreAnswer = `Four commun déclaré avec les pizzas au gluten (${stLabel}, non vérifié récemment). <b>Risque de contamination croisée.</b> Confirmez directement auprès du restaurant.`;
+    } else if (d.pr) {
+      coreAnswer = `Pratiques déclarées : ${e(d.pr)}`;
+    } else {
+      coreAnswer = `<b>Non disponible</b> — aucune information sur les pratiques de cuisine ou le four n'a été saisie sur cette fiche.`;
+    }
+  } else if (/preuve|justif|date|expir|valid|certif|étiquette|etiquette/.test(ql)) {
+    if ((d.pf || []).length) {
+      coreAnswer = `Justificatifs enregistrés : ` + d.pf.map(p => `${e(p.t)} (émis le ${fmt(p.em)}${p.ex ? `, expire le ${fmt(p.ex)}` : ''})`).join(' ; ') + `.`;
+    } else {
+      coreAnswer = `<b>Non disponible</b> — aucun justificatif n'a été déposé pour ce plat (statut : Déclaré).`;
+    }
+  } else if (/ingr|allerg|farine|fournisseur|contient/.test(ql)) {
+    const ings = (d.ing || []).length ? d.ing.join(', ') : 'Non disponible';
+    const als = (d.al || []).length ? d.al.join(', ') : 'Aucun autre allergène déclaré';
+    coreAnswer = `<b>Ingrédients :</b> ${e(ings)}.<br><b>Allergènes :</b> ${e(als)}.<br><b>Fournisseur :</b> ${e(d.fo || 'Non disponible')}.`;
+  } else {
+    coreAnswer = `Pour <b>${e(d.n)}</b> (${e(r.n)}) : statut <b>${stLabel}</b>${vd ? `, vérifié le ${fmt(vd)}` : ', en attente de vérification'}. ${d.pr ? e(d.pr) : 'Pratiques de cuisine : non disponible.'}`;
+  }
+
+  // Ajout du contrôleur (avertissement contamination croisée si restaurant classique)
+  const controllerNote = r.c === 'B'
+    ? `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:0.8rem;color:var(--accent)">⚠️ Restaurant classique (options SG) · Statut : <b>${stLabel}</b> · Ne remplace pas un avis médical.</div>`
+    : `<div style="margin-top:8px;padding-top:6px;border-top:1px dashed var(--line);font-size:0.8rem;color:#2E6F40">✓ Établissement 100 % sans gluten · Statut : <b>${stLabel}</b>.</div>`;
+
+  const fullReply = coreAnswer + controllerNote;
+  answerCache[cacheKey] = fullReply;
+
+  appendBotMsg(fullReply, ['1. Analyste (RAG)', '2. Rédacteur', '3. Contrôleur OK']);
+}
+
+/* ============================================================
+   ESPACE PRO (AUDIT MANQUES + WHATSAPP + VÉRIFICATEUR)
+   ============================================================ */
+document.querySelectorAll('.tabs button').forEach(b => b.onclick = () => {
+  const r = b.dataset.t === 'r';
+  $('#tr').style.display = r ? 'grid' : 'none';
+  $('#tv').style.display = r ? 'none' : 'block';
+  document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-pressed', x === b));
+});
+
+// Fonctionnalité 2 (Étape 2) : Aider le restaurateur à repérer les infos manquantes
+function auditDraft() {
+  const f = new FormData($('#fm'));
+  const missing = [];
+  if (!f.get('fo').trim()) missing.push('Fournisseur principal');
+  if (!f.get('pr').trim()) missing.push('Pratiques de cuisine (four/ustensiles)');
+  if (!f.get('pt')) missing.push('Justificatif daté (étiquette/facture)');
+  if (f.get('pt') && !f.get('ex')) missing.push('Date d\'expiration de la preuve');
+
+  $('#fo').innerHTML = missing.length
+    ? `<div class="wn" style="margin-top:8px"><b>Assistant Restaurateur — Informations manquantes détectées :</b> ${missing.join(', ')}. Vous pouvez publier en statut « Déclaré », mais joindre ces pièces permettra d'obtenir le badge « Vérifié ».</div>`
+    : `<div class="ok" style="margin-top:8px">✓ Fiche complète ! Prête pour l'examen du vérificateur.</div>`;
+}
+
+$('#fm').onsubmit = ev => {
+  ev.preventDefault();
+  const f = new FormData(ev.target), id = 'x' + Date.now().toString(36), pt = f.get('pt'), fi = f.get('fi');
+  S.c0 = f.get('cat');
+  S.x.push({
+    id, r: 'rx',
+    n: f.get('n').trim(),
+    ing: f.get('ing').split(',').map(s => s.trim()).filter(Boolean),
+    al: f.get('al').split(',').map(s => s.trim()).filter(Boolean),
+    fo: f.get('fo').trim(),
+    pr: f.get('pr').trim(),
+    sharedOven: f.get('cat') === 'B',
+    pf: pt ? [{ t: pt, f: fi && fi.name ? fi.name : 'preuve-terrain.jpg', em: f.get('em') || off(0), ex: f.get('ex') || off(90) }] : []
+  });
+  save(); ev.target.reset(); renderAll();
+  $('#fo').innerHTML = `<span class="ok">Fiche publiée !</span> <button type="button" class="bt sm" onclick="openD('${id}')">Voir son QR Code</button>`;
+};
+
+function sendWhatsAppReminder(dishName) {
+  $('#waToast').innerHTML = `<div class="wn"><b>Rappel WhatsApp envoyé :</b> « Bonjour, votre fiche <i>${e(dishName)}</i> sur CoeliaTrace arrive à échéance ou nécessite une mise à jour. Répondez avec la photo du justificatif à jour. »</div>`;
+}
+
+function renderPro() {
+  const ds = allD();
+  $('#al').innerHTML = ds.filter(d => ['exp', 'ren', 'decl', 'sus'].includes(status(d))).map(d => `
+    <li>
+      <span><b>${e(d.n)}</b><br>${chip(status(d))}</span>
+      <span style="display:flex;gap:6px">
+        <button class="bt sm" style="background:#25D366;color:#111" onclick="sendWhatsAppReminder('${e(d.n)}')"><i data-lucide="message-circle"></i>Rappel WA</button>
+        <button class="bt sm" onclick="openD('${d.id}')">Ouvrir</button>
+      </span>
+    </li>
+  `).join('') || '<li>Toutes les fiches sont à jour.</li>';
+
+  $('#vl').innerHTML = ds.map(d => `
+    <li>
+      <span><b>${e(d.n)}</b> · <small style="color:var(--mu)">${e(rest(d.r).n)}</small><br>${chip(status(d))}</span>
+      <span style="display:flex;gap:6px">
+        <button class="bt sm" onclick="verif('${d.id}')">Valider (6 mois)</button>
+        <button class="bt sm" style="background:var(--grey-dark)" onclick="susp('${d.id}')">${S.sp[d.id] ? 'Rétablir' : 'Suspendre'}</button>
+        <button class="bt sm" style="background:var(--dark)" onclick="openD('${d.id}')">Fiche</button>
+      </span>
+    </li>
+  `).join('');
+  icons();
+}
+
+function verif(id) { delete S.sp[id]; delete S.rn[id]; S.vr[id] = off(0); save(); renderAll(); }
+function susp(id) { S.sp[id] = !S.sp[id]; save(); renderAll(); }
+
+/* Bilingue FR / AR (Étape 7) */
+let lang = 'fr';
+const I18N = {
+  fr: {
+    nav_rest: 'Restaurants', nav_how: 'Architecture & Preuves', nav_gov: 'Données & Cycle', nav_pro: 'Espace Pro',
+    hero_eye: 'Traçabilité & Assistant IA · Tunisie',
+    hero_title: "Savoir ce qu'il y a dans l'assiette, preuves et dates à l'appui.",
+    hero_desc: "Pour les personnes cœliaques en Tunisie : scannez le QR code d'un plat, consultez son passeport numérique daté et interrogez CoeliaTrace Assistant — une IA qui répond uniquement à partir des fiches vérifiées, sans jamais inventer.",
+    btn_pass: 'Passeport du plat', btn_ask: "Tester l'Assistant IA",
+    hero_note: "Règle d'or : si une information manque, l'assistant répond « Non disponible » — jamais « Sans danger »."
+  },
+  ar: {
+    nav_rest: 'المطاعم', nav_how: 'الذكاء الاصطناعي والأدلة', nav_gov: 'تحديث البيانات', nav_pro: 'فضاء المهنيين',
+    hero_eye: 'تتبع رقمي ومساعد ذكي · تونس',
+    hero_title: 'اعرف شنوة في صحنك، بالأدلة والتواريخ الموثّقة.',
+    hero_desc: 'لمرضى السيلياك في تونس: امسح رمز QR متاع الطبق، شوف بطاقتو الرقمية واسأل مساعد CoeliaTrace اللي يجاوب كان من المعطيات الموثقة بلاش تخمين.',
+    btn_pass: 'بطاقة الطبق', btn_ask: 'جرّب المساعد الذكي',
+    hero_note: 'القاعدة الذهبية: كان المعلومة ناقصة يجاوب « غير متوفر » — وعمرو ما يقول « آمن 100% ».'
+  }
+};
+
+function toggleLang() {
+  lang = lang === 'fr' ? 'ar' : 'fr';
+  document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.documentElement.lang = lang;
+  $('#langBtn').textContent = lang === 'fr' ? 'العربية' : 'Français';
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const k = el.dataset.i18n;
+    if (I18N[lang][k]) el.textContent = I18N[lang][k];
+  });
+}
+
+function renderAll() { updateWheel(); renderR(); renderPro(); populateChatSelect(); }
+
+buildWheel();
+renderR();
+renderPro();
+populateChatSelect();
+</script>
+</body>
+</html>
